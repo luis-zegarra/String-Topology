@@ -1,0 +1,226 @@
+% !TEX root = main.tex
+
+% ---------------------------------------------------------------------
+%  Idioma y tipografía
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,
+            es-nodecimaldot,   % el punto decimal no se toca
+            es-noshorthands,   % evita conflictos con tikz-cd y otros
+            es-tabla           % «Tabla» en vez de «Cuadro»
+           ]{babel}
+\unaccentedoperators   % \lim, \max, ... sin tilde (como en los artículos)
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------------------------------------------------------------------
+%  Página aireada
+% ---------------------------------------------------------------------
+\usepackage[margin=3cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage[skip=0.8\baselineskip plus 2pt]{parskip}
+
+% Más aire alrededor de las ecuaciones en display
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{12pt plus 3pt minus 3pt}%
+  \setlength{\belowdisplayskip}{12pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{8pt plus 3pt}%
+  \setlength{\belowdisplayshortskip}{8pt plus 3pt minus 3pt}%
+}
+\setlength{\jot}{8pt}   % espacio entre líneas de align, gather, ...
+
+% ---------------------------------------------------------------------
+%  Matemáticas
+% ---------------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\allowdisplaybreaks
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+
+% ---------------------------------------------------------------------
+%  Figuras, listas, colores, enlaces
+% ---------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist{itemsep=0.4em, topsep=0.6em}
+\setlist[enumerate,1]{label=(\roman*)}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=OliveGreen,
+            urlcolor=Maroon]{hyperref}
+\usepackage[spanish,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------------
+%  Entornos tipo teorema
+% ---------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{afirmacion}[teorema]{Afirmación}
+
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\newtheorem{ejercicio}[teorema]{Ejercicio}
+
+\theoremstyle{remark}
+\newtheorem{observacion}[teorema]{Observación}
+\newtheorem*{notacion}{Notación}
+
+% Entornos propios de las notas
+\newtheoremstyle{lectura}%
+  {0.6\baselineskip}{0.6\baselineskip}% espacio arriba / abajo
+  {\normalfont}{}%
+  {\color{MidnightBlue}\bfseries}{.}{0.5em}{}
+\theoremstyle{lectura}
+\newtheorem*{intuicion}{Intuición}
+
+\newtheoremstyle{pregunta}%
+  {0.6\baselineskip}{0.6\baselineskip}%
+  {\normalfont}{}%
+  {\color{BrickRed}\bfseries}{.}{0.5em}{}
+\theoremstyle{pregunta}
+\newtheorem{duda}{Duda}
+
+% Nombres para \cref
+\crefname{teorema}{teorema}{teoremas}
+\Crefname{teorema}{Teorema}{Teoremas}
+\crefname{proposicion}{proposición}{proposiciones}
+\Crefname{proposicion}{Proposición}{Proposiciones}
+\crefname{lema}{lema}{lemas}
+\Crefname{lema}{Lema}{Lemas}
+\crefname{corolario}{corolario}{corolarios}
+\Crefname{corolario}{Corolario}{Corolarios}
+\crefname{afirmacion}{afirmación}{afirmaciones}
+\Crefname{afirmacion}{Afirmación}{Afirmaciones}
+\crefname{definicion}{definición}{definiciones}
+\Crefname{definicion}{Definición}{Definiciones}
+\crefname{ejemplo}{ejemplo}{ejemplos}
+\Crefname{ejemplo}{Ejemplo}{Ejemplos}
+\crefname{ejercicio}{ejercicio}{ejercicios}
+\Crefname{ejercicio}{Ejercicio}{Ejercicios}
+\crefname{observacion}{observación}{observaciones}
+\Crefname{observacion}{Observación}{Observaciones}
+\crefname{duda}{duda}{dudas}
+\Crefname{duda}{Duda}{Dudas}
+
+% ---------------------------------------------------------------------
+%  Demostraciones: «estrategia» y luego pasos
+% ---------------------------------------------------------------------
+%  \begin{proof}
+%    \begin{estrategia} ... \end{estrategia}
+%    \paso{Título del paso} ...
+%    \paso{Otro paso} ...
+%  \end{proof}
+\newenvironment{estrategia}%
+  {\par\noindent\textit{Estrategia.}\ }%
+  {\par}
+\usepackage{etoolbox}
+\newcounter{paso}
+\AtBeginEnvironment{proof}{\setcounter{paso}{0}}
+\newcommand{\paso}[1]{%
+  \par\medskip\noindent
+  \stepcounter{paso}\textbf{Paso \thepaso\ (#1).}\ }
+
+% ---------------------------------------------------------------------
+%  Referencias a las fuentes
+% ---------------------------------------------------------------------
+%  \fuente{NRW}{Prop. 4.4}  ->  [NRW, Prop. 4.4]
+%  \NRW{§4.2}               ->  [NRW, §4.2]   (Naef--Rivera--Wahl,
+%                                              String topology in three flavors)
+%  \CS{Thm. 2.1}            ->  [CS, Thm. 2.1] (Chas--Sullivan)
+%  \GH{§9}                  ->  [GH, §9]       (Goresky--Hingston)
+\newcommand{\fuente}[2]{\textup{[#1,~#2]}}
+\newcommand{\NRW}[1]{\fuente{NRW}{#1}}
+\newcommand{\CS}[1]{\fuente{CS}{#1}}
+\newcommand{\GH}[1]{\fuente{GH}{#1}}
+
+% ---------------------------------------------------------------------
+%  Notación
+% ---------------------------------------------------------------------
+% Conjuntos
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{k}}          % anillo / cuerpo de coeficientes
+\newcommand{\CP}{\mathbb{C}P}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}          % disco unitario
+\newcommand{\Sp}[1]{S^{#1}}          % esfera
+
+% Espacios de lazos y caminos
+\newcommand{\LM}{LM}                 % lazos libres  Map(S^1, M)
+\newcommand{\LL}[1]{L#1}             % \LL{X} = espacio de lazos libres de X
+\newcommand{\Om}{\Omega}             % lazos basados
+\newcommand{\OmM}{\Omega M}
+\newcommand{\PM}{PM}                 % caminos
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\figocho}{\mathrm{F}}    % lazos en ocho  LM \times_M LM
+\newcommand{\fib}[1]{\times_{#1}}    % producto fibrado: X \fib{M} Y
+\newcommand{\cte}{\mathrm{cte}}      % lazos constantes
+\newcommand{\eva}{\mathrm{ev}_0}     % evaluación en 0
+
+% Superficies y curvas (corchete de Goldman)
+\newcommand{\Sig}{\Sigma}
+\newcommand{\hatpi}{\hat{\pi}}       % clases de conjugación de \pi_1
+\newcommand{\Zhatpi}{\Z\hat{\pi}}
+
+% Operaciones de string topology
+\newcommand{\cs}{\wedge}             % producto (Chas--Sullivan)
+\newcommand{\cop}{\vee}              % coproducto (Goresky--Hingston)
+\newcommand{\gold}[2]{[#1,#2]_{G}}   % corchete de Goldman
+\newcommand{\BV}{\Delta}             % operador BV
+\newcommand{\Thom}{\tau}             % clase de Thom
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\concat}{\mathrm{concat}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\pt}{\mathrm{pt}}
+
+% Contextos de intersección
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cN}{\mathcal{N}}        % fibrado normal
+
+% Homología y operadores
+\newcommand{\Ho}{H_{*}}
+\newcommand{\Hco}{H^{*}}
+\newcommand{\Hrel}[2]{H_{*}(#1,#2)}  % \Hrel{LM}{M}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\HH}{HH}        % homología de Hochschild
+\DeclareMathOperator{\SH}{SH}        % homología simpléctica
+\DeclareMathOperator{\Energia}{E}
+
+% Utilidades
+\newcommand{\sm}{\setminus}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+
+% ---------------------------------------------------------------------
+%  Datos del documento
+% ---------------------------------------------------------------------
+\title{Notas \\[0.3em]
+       \large \emph{Sobre String Topology}}
+\author{Luis Zegarra \\ Sorbonne Université}
+\date{\today}
