@@ -88,6 +88,13 @@
 \theoremstyle{pregunta}
 \newtheorem{duda}{Duda}
 
+% Preguntas: «Pregunta:» en negrita, sin número; debajo, el texto
+% centrado y en cursiva
+\newenvironment{pregunta}%
+  {\par\noindent\textbf{Pregunta:}\par\nopagebreak
+   \centering\itshape}%
+  {\par}
+
 % Nombres para \cref
 \crefname{teorema}{teorema}{teoremas}
 \Crefname{teorema}{Teorema}{Teoremas}

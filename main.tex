@@ -6,13 +6,33 @@
 
 \maketitle
 
-Este es un documento redactado para ordenar mis ideas y entendimiento sobre string topology. No intenta ser exhaustivo ni formal.
+El año pasado se llevo acabo un grupo de trabajo en Sorbonne Université sobre el isomorfismo de vitermo que relaciona la cohomologia simplectica del fibrado cotangente de una variedad cerrada, con la homologia del espacio de loops de la misma. Este en realidad es un isomorfismo entre BV algebras:
+
+
+\begin{teorema}[Isomorfismo de Viterbo]\label{teo:viterbo}
+    Sea $M$ una variedad cerrada de dimensión $n$ y consideremos $T^{*}M$ con su
+    forma simpléctica canónica $d\lambda_{\mathrm{can}}$. Si $M$ es spin (o si
+    trabajamos con coeficientes en $\Z/2$), existe un isomorfismo de anillos graduados
+    $$
+        \bigl(SH^{*}(T^{*}M),\, \ast\bigr) \;\cong\; \bigl(H_{n-*}(\LM),\, \cs\bigr),
+    $$
+    donde $SH^{*}(T^{*}M)$ denota la cohomología simpléctica de $T^{*}M$
+    (equivalentemente, del dominio de Liouville $D^{*}M$) con el producto
+    \emph{pair-of-pants} $\ast$, y $\cs$ es el producto de Chas--Sullivan.
+\end{teorema}
+
+Mi tesis es escencialmente el desarrollo de una $SH$ adaptada a cierta geometría. En este contexto es en el que surge mi interés por el producto Chas-Sullivan como un espejo del pair-of-pants simpléctico.
+
+Este documento refleja las notas de una sesión de una hora en un grupo de trabajo en Université Paris Cité sobre $"$Lens spaces, congiguration spaces and strings$"$ dirigido por Danica Kosanović. Cubre el esbozo de una construccion geometrica del producto de Chas-Sullivan y el coproducto, así como la abstraccion de los ingredientes de la construcción en la definición de $"$contextos de intersección$"$.
+
+\newpage
 
 \tableofcontents
 
 \newpage
 
 \input{sections/01_Introduccion.tex}
+
 
 
 
